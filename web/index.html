@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shan Koe Mee</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101820;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h1 { color: #f5c451; }
+.panel {
+  background: #1d2b38;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 15px 0;
+}
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+.card {
+  width: 85px;
+  height: 125px;
+  border-radius: 12px;
+  background: white;
+  color: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 27px;
+  font-weight: bold;
+}
+.red { color: #d92727; }
+button {
+  width: 100%;
+  padding: 15px;
+  margin: 7px 0;
+  border: 0;
+  border-radius: 12px;
+  background: #e6ad35;
+  color: #111;
+  font-size: 17px;
+  font-weight: bold;
+}
+button:disabled { opacity: .5; }
+#status { color: #b9c8d5; }
+</style>
+</head>
+<body>
+
+<h1>🎴 SHAN KOE MEE</h1>
+
+<div class="panel">
+  <h3>Game Room</h3>
+  <p id="status">Telegram Mini App မှ ကြိုဆိုပါတယ်။</p>
+  <p>👥 Players: <span id="players">0</span>/8</p>
+  <button id="join">JOIN GAME</button>
+</div>
+
+<div class="panel">
+  <h3>🃏 Your Cards</h3>
+  <div class="cards">
+    <div class="card">?</div>
+    <div class="card">?</div>
+    <div class="card">?</div>
+  </div>
+  <p>⭐ Score: --</p>
+  <button id="hit">DRAW THIRD CARD</button>
+  <button id="stand">STAND</button>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+document.getElementById("join").onclick = () => {
+  document.getElementById("status").textContent =
+    "Game Server ချိတ်ဆက်ရန် ပြင်ဆင်နေပါတယ်။";
+};
+
+document.getElementById("hit").onclick = () => {
+  tg.showAlert("Game Server ချိတ်ဆက်ပြီးမှ ဖဲဆွဲနိုင်ပါမယ်။");
+};
+
+document.getElementById("stand").onclick = () => {
+  tg.showAlert("Game Server ချိတ်ဆက်ပြီးမှ ရပ်နိုင်ပါမယ်။");
+};
+</script>
+
+</body>
+</html>
